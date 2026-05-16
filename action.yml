@@ -1,0 +1,51 @@
+name: MergeTake
+description: Auto-generate a polished demo clip + customer-facing summary for every pull request.
+author: MergeTake
+branding:
+  icon: video
+  color: purple
+
+inputs:
+  service-url:
+    description: Where to call mergetake.com (override only when self-hosting the service).
+    required: false
+    default: https://eye-service.fly.dev
+  oidc-audience:
+    description: OIDC audience for the JWT minted via core.getIDToken. Must match the service's GITHUB_OIDC_AUDIENCE.
+    required: false
+    default: https://mergetake.com
+  bearer:
+    description: 'Override OIDC with a static bearer token (eval/admin use only — leave empty in normal operation).'
+    required: false
+    default: ''
+  app-url:
+    description: URL of the running app under test (preview deploy, staging, or http://localhost in this runner).
+    required: true
+  target-url:
+    description: Optional path appended to app-url to hint the planner at the affected page.
+    required: false
+    default: ''
+  auth:
+    description: 'Auth method to reach the app: storage-state | header | none'
+    required: false
+    default: none
+  auth-state:
+    description: 'For auth=storage-state: Playwright storageState JSON inline (or path relative to the workspace).'
+    required: false
+    default: ''
+  base-sha:
+    description: Base commit SHA to diff against. Defaults to the PR base or origin/main.
+    required: false
+    default: ''
+
+outputs:
+  artifact-path:
+    description: Local path to the produced bundle (WebM + metadata).
+  recording-path:
+    description: Path to the WebM file (also uploaded to MergeTake R2).
+  shipped:
+    description: 'true if a clip met the ship threshold; false if skipped or failed.'
+
+runs:
+  using: docker
+  image: Dockerfile
