@@ -1,0 +1,13 @@
+{
+  "name": "@releaseclip/shared",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./flow.schema": "./flow.schema.ts",
+    "./error-codes": "./error-codes.ts"
+  },
+  "dependencies": {
+    "zod": "^4.4.2"
+  }
+}
